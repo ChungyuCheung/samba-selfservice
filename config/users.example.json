@@ -1,0 +1,8 @@
+{
+  "users": {
+    "zhangsan": {
+      "full_name": "张三",
+      "email": "zhangsan@example.com"
+    }
+  }
+}

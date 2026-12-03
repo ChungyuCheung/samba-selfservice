@@ -1,0 +1,4 @@
+if $syslogfacility-text == 'local5' then {
+    action(type="omfile" file="/var/log/samba/audit.log")
+    stop
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Samba recycle retention purge
+
+[Timer]
+OnCalendar=*-*-* 03:40:00
+RandomizedDelaySec=900
+Persistent=false
+
+[Install]
+WantedBy=timers.target

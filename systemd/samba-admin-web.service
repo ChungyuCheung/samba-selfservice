@@ -1,0 +1,27 @@
+[Unit]
+Description=Samba Service Administration
+After=network-online.target smb.service
+Wants=network-online.target
+Requires=smb.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/samba-selfservice/admin
+Environment=PYTHONUNBUFFERED=1
+Environment=SAMBA_ADMIN_LISTEN_HOST=127.0.0.1
+Environment=SAMBA_ADMIN_LISTEN_PORT=8889
+Environment=SAMBA_ADMIN_TRUSTED_PROXY=127.0.0.1
+Environment=SAMBA_ADMIN_ORIGIN=https://smb-admin.example.com
+ExecStart=/usr/bin/python3 /opt/samba-selfservice/admin/samba_admin_web.py
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

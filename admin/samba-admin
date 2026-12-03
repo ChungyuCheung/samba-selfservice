@@ -1,0 +1,2 @@
+#!/bin/bash
+exec /usr/bin/python3 /opt/samba-selfservice/admin/samba_admin.py "$@"

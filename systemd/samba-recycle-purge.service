@@ -1,0 +1,11 @@
+[Unit]
+Description=Purge Samba recycle bin by retention policy
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+ExecStart=/usr/bin/python3 /opt/samba-selfservice/admin/samba_admin.py --purge-recycle

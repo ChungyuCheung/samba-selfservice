@@ -1,0 +1,27 @@
+[Unit]
+Description=Samba Account Self-Service Portal
+After=network-online.target smb.service
+Wants=network-online.target
+Requires=smb.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/samba-selfservice
+Environment=PYTHONUNBUFFERED=1
+Environment=PORTAL_LISTEN_HOST=127.0.0.1
+Environment=PORTAL_LISTEN_PORT=8888
+Environment=PORTAL_SMB_HOST=127.0.0.1
+Environment=PORTAL_TRUSTED_PROXY=127.0.0.1
+ExecStart=/usr/bin/python3 /opt/samba-selfservice/app/samba_selfservice.py
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

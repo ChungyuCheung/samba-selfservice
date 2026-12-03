@@ -1,0 +1,11 @@
+{
+  "username": "samba-admin",
+  "salt": "BASE64_SALT",
+  "hash": "BASE64_SCRYPT_HASH",
+  "n": 32768,
+  "r": 8,
+  "p": 1,
+  "must_change": true,
+  "email": "",
+  "updated_at": 0
+}

@@ -1,0 +1,36 @@
+{
+  "share_root": "/srv/smbdata",
+  "smb_conf": "/etc/samba/smb.conf",
+  "managed_conf": "/etc/samba/smb-managed.conf",
+  "portal_users": "/opt/samba-selfservice/config/users.json",
+  "backup_dir": "/opt/samba-selfservice/admin/backups",
+  "audit_log": "/var/log/samba-admin-manager.log",
+  "protected_users": [
+    "root",
+    "admin",
+    "nobody",
+    "daemon",
+    "bin",
+    "sys",
+    "sync",
+    "shutdown",
+    "halt",
+    "ftp",
+    "sshd"
+  ],
+  "protected_groups": [
+    "root",
+    "wheel",
+    "daemon",
+    "bin",
+    "sys",
+    "adm",
+    "tty",
+    "disk",
+    "mem",
+    "kmem",
+    "docker"
+  ],
+  "recycle_root": "/srv/smbdata/recycle",
+  "recycle_retention_days": 90
+}
